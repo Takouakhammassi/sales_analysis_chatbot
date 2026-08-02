@@ -1,0 +1,23 @@
+###> symfony/framework-bundle ###
+/.env
+/.env.dev
+/.env.local
+/.env.local.php
+/.env.*.local
+/config/secrets/prod/prod.decrypt.private.php
+/public/bundles/
+/var/
+/vendor/
+###< symfony/framework-bundle ###
+
+###> symfony/webapp-meta ###
+/.idea/
+###< symfony/webapp-meta ###
+
+node_modules/
+.DS_Store
+
+# Flask
+flask_app/venv/
+flask_app/__pycache__/
+flask_app/models/*.pt

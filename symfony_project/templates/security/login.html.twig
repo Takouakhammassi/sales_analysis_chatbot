@@ -1,0 +1,56 @@
+{% extends 'base.html.twig' %}
+{% block title %}Connexion — Chatbot Ventes{% endblock %}
+
+{% block body %}
+<div class="auth-shell">
+    <div class="auth-hero">
+        <div class="circuits"></div>
+        <div class="brand">
+            <span class="brand-mark">⚡</span> Chatbot Ventes
+        </div>
+        <div class="pitch">
+            <h1>Votre assistant pour piloter les ventes, en une conversation.</h1>
+            <p>Prix, meilleurs produits, magasins les plus performants, promotions en cours — posez la question, obtenez la réponse.</p>
+            <div class="stat-row">
+                <div class="stat"><b>14</b><span>Catégories de questions</span></div>
+                <div class="stat"><b>&lt;1s</b><span>Temps de réponse moyen</span></div>
+                <div class="stat"><b>24/7</b><span>Disponibilité</span></div>
+            </div>
+        </div>
+        <div></div>
+    </div>
+
+    <div class="auth-panel">
+        <div class="auth-card">
+            <h2>Content de vous revoir</h2>
+            <p class="sub">Connectez-vous pour accéder à votre assistant.</p>
+
+            {% if error %}
+                <div class="alert alert-error">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+            {% endif %}
+
+            <form method="post">
+                <div class="field">
+                    <label for="username">Adresse email</label>
+                    <input type="email" value="{{ last_username }}" name="_username" id="username" autocomplete="email" required autofocus>
+                </div>
+                <div class="field">
+                    <label for="password">Mot de passe</label>
+                    <input type="password" name="_password" id="password" autocomplete="current-password" required>
+                </div>
+
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+                <button class="btn-primary" type="submit">Se connecter</button>
+            </form>
+
+            <div class="auth-links">
+                <a href="{{ path('app_forgot_password_request') }}">Mot de passe oublié ?</a>
+            </div>
+            <div class="auth-links">
+                Pas encore de compte ? <a href="{{ path('app_register') }}">Créer un compte</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

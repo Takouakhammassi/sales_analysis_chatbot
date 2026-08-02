@@ -1,0 +1,54 @@
+{% extends 'base.html.twig' %}
+{% block title %}Créer un compte — Chatbot Ventes{% endblock %}
+
+{% block body %}
+<div class="auth-shell">
+    <div class="auth-hero">
+        <div class="circuits"></div>
+        <div class="brand">
+            <span class="brand-mark">⚡</span> Chatbot Ventes
+        </div>
+        <div class="pitch">
+            <h1>Créez votre compte en moins d'une minute.</h1>
+            <p>Un email de confirmation vous sera envoyé pour activer votre accès à l'assistant.</p>
+        </div>
+        <div></div>
+    </div>
+
+    <div class="auth-panel">
+        <div class="auth-card">
+            <h2>Créer un compte</h2>
+            <p class="sub">Renseignez vos informations pour commencer.</p>
+
+            {{ form_start(registrationForm) }}
+                <div class="field">
+                    {{ form_label(registrationForm.firstName, 'Prénom') }}
+                    {{ form_widget(registrationForm.firstName, {'attr': {'autofocus': true}}) }}
+                    {{ form_errors(registrationForm.firstName) }}
+                </div>
+                <div class="field">
+                    {{ form_label(registrationForm.lastName, 'Nom') }}
+                    {{ form_widget(registrationForm.lastName) }}
+                    {{ form_errors(registrationForm.lastName) }}
+                </div>
+                <div class="field">
+                    {{ form_label(registrationForm.email, 'Adresse email') }}
+                    {{ form_widget(registrationForm.email) }}
+                    {{ form_errors(registrationForm.email) }}
+                </div>
+                <div class="field">
+                    {{ form_label(registrationForm.plainPassword, 'Mot de passe') }}
+                    {{ form_widget(registrationForm.plainPassword) }}
+                    {{ form_errors(registrationForm.plainPassword) }}
+                </div>
+
+                <button class="btn-primary" type="submit">Créer mon compte</button>
+            {{ form_end(registrationForm) }}
+
+            <div class="auth-links">
+                Déjà un compte ? <a href="{{ path('app_login') }}">Se connecter</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

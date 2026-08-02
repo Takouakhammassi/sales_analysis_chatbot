@@ -1,0 +1,29 @@
+{% extends 'shared/_app_base.html.twig' %}
+{% block title %}Accueil — Chatbot Ventes{% endblock %}
+
+{% block app_content %}
+<div class="app-topbar">
+    <h1>Bonjour {{ app.user.firstName }} 👋</h1>
+</div>
+
+<div class="card-grid">
+    <div class="info-card">
+        <div class="k">{{ conversationsCount }}</div>
+        <div class="l">Conversations avec l'assistant</div>
+    </div>
+    <div class="info-card">
+        <div class="k">{{ questionsCount }}</div>
+        <div class="l">Questions posées au total</div>
+    </div>
+    <div class="info-card">
+        <div class="k">16</div>
+        <div class="l">Types de questions reconnues</div>
+    </div>
+</div>
+
+<div style="padding: 0 32px 32px;">
+    <a href="{{ path('app_chatbot') }}" class="btn-primary" style="display:inline-block; width:auto; text-decoration:none;">
+        💬 Ouvrir l'assistant
+    </a>
+</div>
+{% endblock %}

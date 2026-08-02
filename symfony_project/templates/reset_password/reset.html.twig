@@ -1,0 +1,29 @@
+{% extends 'base.html.twig' %}
+{% block title %}Nouveau mot de passe — Chatbot Ventes{% endblock %}
+
+{% block body %}
+<div class="auth-shell">
+    <div class="auth-hero">
+        <div class="circuits"></div>
+        <div class="brand"><span class="brand-mark">⚡</span> Chatbot Ventes</div>
+        <div></div>
+        <div></div>
+    </div>
+
+    <div class="auth-panel">
+        <div class="auth-card">
+            <h2>Choisissez un nouveau mot de passe</h2>
+            <p class="sub">Votre nouveau mot de passe doit contenir au moins 6 caractères.</p>
+
+            {{ form_start(resetForm) }}
+                <div class="field">
+                    {{ form_label(resetForm.plainPassword, 'Nouveau mot de passe') }}
+                    {{ form_widget(resetForm.plainPassword, {'attr': {'autofocus': true}}) }}
+                    {{ form_errors(resetForm.plainPassword) }}
+                </div>
+                <button class="btn-primary" type="submit">Réinitialiser le mot de passe</button>
+            {{ form_end(resetForm) }}
+        </div>
+    </div>
+</div>
+{% endblock %}

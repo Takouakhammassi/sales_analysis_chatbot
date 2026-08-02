@@ -1,0 +1,26 @@
+{% extends 'shared/_app_base.html.twig' %}
+{% block title %}Mon profil — Chatbot Ventes{% endblock %}
+
+{% block app_content %}
+<div class="app-topbar">
+    <h1>Mon profil</h1>
+</div>
+
+<div style="padding: 28px 32px; max-width: 420px;">
+    <form method="post">
+        <div class="field">
+            <label for="firstName">Prénom</label>
+            <input type="text" id="firstName" name="firstName" value="{{ user.firstName }}">
+        </div>
+        <div class="field">
+            <label for="lastName">Nom</label>
+            <input type="text" id="lastName" name="lastName" value="{{ user.lastName }}">
+        </div>
+        <div class="field">
+            <label>Adresse email</label>
+            <input type="text" value="{{ user.email }}" disabled style="opacity:0.6;">
+        </div>
+        <button class="btn-primary" type="submit" style="width:auto; padding:12px 24px;">Enregistrer</button>
+    </form>
+</div>
+{% endblock %}

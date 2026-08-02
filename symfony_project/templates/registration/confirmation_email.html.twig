@@ -1,0 +1,13 @@
+<div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; padding: 32px; color:#12172B;">
+    <h2 style="color:#5B5FEF;">Bienvenue sur Chatbot Ventes 👋</h2>
+    <p>Merci de votre inscription ! Confirmez votre adresse email pour activer votre compte :</p>
+    <p style="text-align:center; margin: 28px 0;">
+        <a href="{{ signedUrl }}" style="background:#5B5FEF; color:#fff; padding:12px 24px; border-radius:8px; text-decoration:none; font-weight:600;">
+            Confirmer mon email
+        </a>
+    </p>
+    <p style="font-size:13px; color:#8891B5;">
+        Ce lien expire {{ expiresAtMessageKey|trans(expiresAtMessageData, 'ResetPasswordBundle') }}.
+        Si vous n'êtes pas à l'origine de cette inscription, ignorez cet email.
+    </p>
+</div>

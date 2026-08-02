@@ -1,0 +1,84 @@
+{% extends 'shared/_app_base.html.twig' %}
+{% block title %}Assistant — Chatbot Ventes{% endblock %}
+
+{% block app_content %}
+<div class="chat-layout" style="min-height: 0; flex: 1;">
+    <!-- Sidebar des conversations -->
+    <aside class="conv-sidebar">
+        <button class="new-conv-btn" id="new-conversation" type="button">
+            <span>➕</span> Nouvelle conversation
+        </button>
+
+        <div class="conv-list" id="conv-list">
+            {% for conv in conversations %}
+                <a href="{{ path('app_chatbot_conversation', {id: conv.id}) }}"
+                   class="conv-item {{ conv.id == activeConversationId ? 'active' : '' }}"
+                   data-conv-id="{{ conv.id }}">
+                    <span class="conv-title">{{ conv.title }}</span>
+                    <button class="conv-delete" type="button" data-delete-conv="{{ conv.id }}" title="Supprimer">✕</button>
+                </a>
+            {% else %}
+                <div class="conv-empty-hint">Aucune conversation pour l'instant. Cliquez "Nouvelle conversation" ou écrivez directement un message.</div>
+            {% endfor %}
+        </div>
+    </aside>
+
+    <!-- Panneau de chat -->
+    <div class="chat-panel">
+        <div class="chat-header">
+            <div class="who">
+                <div class="msg-avatar bot-avatar" style="background:linear-gradient(135deg,var(--indigo),var(--amber));">🤖</div>
+                <div>
+                    <div style="font-weight:600; font-size:14.5px;" id="chat-title">
+                        {{ activeConversation ? activeConversation.title : 'Nouvelle conversation' }}
+                    </div>
+                    <div class="status">En ligne</div>
+                </div>
+            </div>
+            <button id="delete-conversation" class="btn-ghost-danger" style="{{ activeConversation ? '' : 'display:none;' }}">Effacer cette conversation</button>
+        </div>
+
+        <div class="chat-thread" id="chat-thread">
+            <div class="chat-empty" id="chat-empty">
+                <div class="glyph">💬</div>
+                <p>Posez-moi une question sur nos produits, nos prix, nos magasins ou nos promotions.</p>
+                <div class="suggestion-chips">
+                    <button class="suggestion-chip" type="button">Quel est le produit le moins cher ?</button>
+                    <button class="suggestion-chip" type="button">Où sont vos magasins ?</button>
+                    <button class="suggestion-chip" type="button">Y a-t-il des promotions ?</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="chat-composer">
+            <div class="composer-box">
+                <textarea id="user-input" rows="1" placeholder="Écrivez votre message…"></textarea>
+                <button id="send-message" class="send-btn" type="button" aria-label="Envoyer">➤</button>
+            </div>
+            <div class="composer-hint">Entrée pour envoyer · Maj+Entrée pour un saut de ligne</div>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="confirm-delete-modal">
+    <div class="modal-box">
+        <h3>Effacer cette conversation ?</h3>
+        <p>Tous les messages de cette conversation seront définitivement supprimés. Cette action est irréversible.</p>
+        <div class="modal-actions">
+            <button class="btn-secondary" id="cancel-delete">Annuler</button>
+            <button class="btn-danger" id="confirm-delete">Effacer</button>
+        </div>
+    </div>
+</div>
+
+<div id="toast"></div>
+{% endblock %}
+
+{% block javascripts %}
+<script>
+    window.CHATBOT_CONFIG = {
+        activeConversationId: {{ activeConversationId ?: 'null' }},
+    };
+</script>
+<script src="{{ asset('js/chatbot.js') }}"></script>
+{% endblock %}

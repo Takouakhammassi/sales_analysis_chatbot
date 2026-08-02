@@ -1,0 +1,27 @@
+{% extends 'base.html.twig' %}
+{% block title %}Vérifiez votre email — Chatbot Ventes{% endblock %}
+
+{% block body %}
+<div class="auth-shell">
+    <div class="auth-hero">
+        <div class="circuits"></div>
+        <div class="brand"><span class="brand-mark">⚡</span> Chatbot Ventes</div>
+        <div></div>
+        <div></div>
+    </div>
+
+    <div class="auth-panel">
+        <div class="auth-card" style="text-align:center;">
+            <div style="font-size:40px; margin-bottom:16px;">📬</div>
+            <h2>Vérifiez votre boîte mail</h2>
+            <p class="sub">
+                Si un compte existe avec cette adresse, un email contenant un lien de réinitialisation vient d'être envoyé.
+                Le lien expire dans {{ resetToken.expirationMessageKey|default('1 heure') }}.
+            </p>
+            <div class="auth-links">
+                <a href="{{ path('app_login') }}">← Retour à la connexion</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

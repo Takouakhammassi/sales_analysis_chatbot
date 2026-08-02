@@ -1,0 +1,36 @@
+{% extends 'base.html.twig' %}
+{% block title %}Mot de passe oublié — Chatbot Ventes{% endblock %}
+
+{% block body %}
+<div class="auth-shell">
+    <div class="auth-hero">
+        <div class="circuits"></div>
+        <div class="brand"><span class="brand-mark">⚡</span> Chatbot Ventes</div>
+        <div class="pitch">
+            <h1>Ça arrive à tout le monde.</h1>
+            <p>Indiquez votre email, nous vous envoyons un lien pour choisir un nouveau mot de passe.</p>
+        </div>
+        <div></div>
+    </div>
+
+    <div class="auth-panel">
+        <div class="auth-card">
+            <h2>Mot de passe oublié</h2>
+            <p class="sub">Vous recevrez un lien de réinitialisation par email.</p>
+
+            {{ form_start(requestForm) }}
+                <div class="field">
+                    {{ form_label(requestForm.email, 'Adresse email') }}
+                    {{ form_widget(requestForm.email, {'attr': {'autofocus': true}}) }}
+                    {{ form_errors(requestForm.email) }}
+                </div>
+                <button class="btn-primary" type="submit">Envoyer le lien</button>
+            {{ form_end(requestForm) }}
+
+            <div class="auth-links">
+                <a href="{{ path('app_login') }}">← Retour à la connexion</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
